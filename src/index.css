@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-mist: #DEE1DD;
+  --color-sage-mist: #C4CDC1;
+  --color-slate-teal: #99AEAD;
+  --color-coastal-teal: #6D9197;
+  --color-sage: #658B6F;
+  --color-deep-teal: #2F575D;
+  --color-charcoal: #28363D;
+}
+
+@layer base {
+  html {
+    background-color: #28363D;
+    color: #DEE1DD;
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #28363D;
+    color: #DEE1DD;
+  }
+
+  ::selection {
+    background: rgba(101, 139, 111, 0.35);
+    color: #DEE1DD;
+  }
+
+  :focus-visible {
+    outline: 2px solid #658B6F;
+    outline-offset: 3px;
+  }
+}
+
+/* Refined architectural scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #28363D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6D9197, #2F575D);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #99AEAD, #658B6F);
+}
+
+/* Sophisticated Light & Dark Architectural Surfaces */
+.surface-dark-glass {
+  background: linear-gradient(145deg, rgba(47, 87, 93, 0.42) 0%, rgba(40, 54, 61, 0.86) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(153, 174, 173, 0.2);
+  box-shadow:
+    0 24px 56px -18px rgba(18, 26, 30, 0.55),
+    inset 0 1px 0 0 rgba(222, 225, 221, 0.1);
+}
+
+.surface-light-card {
+  background: linear-gradient(155deg, rgba(222, 225, 221, 0.96) 0%, rgba(196, 205, 193, 0.72) 100%);
+  border: 1px solid rgba(40, 54, 61, 0.12);
+  box-shadow:
+    0 18px 42px -18px rgba(40, 54, 61, 0.14),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45);
+}
+
+.pill-dark {
+  background: rgba(40, 54, 61, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(153, 174, 173, 0.24);
+}
+
+.pill-light {
+  background: rgba(196, 205, 193, 0.55);
+  border: 1px solid rgba(40, 54, 61, 0.14);
+}
+
+/* Subtle architectural grid patterns */
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(196, 205, 193, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 205, 193, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(40, 54, 61, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(40, 54, 61, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle Teal Gradients */
+.gradient-teal-subtle {
+  background: linear-gradient(135deg, #28363D 0%, #2F575D 55%, #28363D 100%);
+}
+
+.text-gradient-teal {
+  background: linear-gradient(115deg, #DEE1DD 0%, #C4CDC1 42%, #99AEAD 75%, #658B6F 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-charcoal {
+  background: linear-gradient(115deg, #28363D 0%, #2F575D 65%, #658B6F 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #2F575D;
+  color: #DEE1DD;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
